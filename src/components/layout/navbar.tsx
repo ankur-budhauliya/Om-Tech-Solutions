@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { ArrowRight, ArrowUpRight, ChevronDown, Menu } from "lucide-react";
 
 import { BrandLogo } from "@/components/brand/logo";
@@ -28,14 +28,19 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(true);
   const menuContainerRef = useRef<HTMLDivElement>(null);
+  const sentinelRef = useRef<HTMLDivElement>(null);
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastHoverOpenRef = useRef<number>(0);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const node = sentinelRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setScrolled(!entry.isIntersecting),
+      { threshold: 0 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -89,14 +94,20 @@ export function Navbar() {
   const isServicesActive = pathname.startsWith("/services");
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-40 w-full transition-all duration-200",
-        scrolled
-          ? "border-b border-hairline bg-white/95 backdrop-blur-md shadow-[0_1px_12px_rgba(16,27,45,0.04)]"
-          : "border-b border-hairline/70 bg-white/90 backdrop-blur-sm"
-      )}
-    >
+    <>
+      <div
+        ref={sentinelRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute left-0 top-0 h-3 w-px"
+      />
+      <header
+        className={cn(
+          "sticky top-0 z-40 w-full transition-[background-color,border-color,box-shadow] duration-200 bg-white",
+          scrolled
+            ? "border-b border-hairline shadow-[0_1px_12px_rgba(16,27,45,0.06)]"
+            : "border-b border-hairline/75"
+        )}
+      >
       <Container>
         <div className="flex h-[74px] items-center justify-between gap-6">
           <Link
@@ -142,12 +153,12 @@ export function Navbar() {
 
               <AnimatePresence>
                 {dropdownOpen && (
-                  <motion.div
+                  <m.div
                     id="services-mega-menu"
-                    initial={{ opacity: 0, y: 8 }}
+                    initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 6 }}
-                    transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                    exit={{ opacity: 0, y: 4 }}
+                    transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
                     className="fixed left-1/2 top-[74px] w-[min(94vw,980px)] -translate-x-1/2 pt-2 z-50"
                   >
                     <div className="overflow-hidden rounded-xl border border-hairline bg-white shadow-[0_24px_60px_-20px_rgba(16,27,45,0.18)]">
@@ -219,7 +230,7 @@ export function Navbar() {
                         </div>
                       </div>
                     </div>
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
             </div>
@@ -231,6 +242,7 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  prefetch={item.href === "/contact" ? false : undefined}
                   onClick={() => setDropdownOpen(false)}
                   className={cn(
                     "rounded-md px-3.5 py-2 text-[14px] font-medium transition-colors",
@@ -248,7 +260,7 @@ export function Navbar() {
           {/* Desktop CTA & Mobile Trigger */}
           <div className="flex items-center gap-3">
             <Button asChild size="default" className="hidden lg:inline-flex">
-              <Link href="/contact">
+              <Link href="/contact" prefetch={false}>
                 Let&apos;s Talk
                 <ArrowRight className="size-4" />
               </Link>
@@ -349,7 +361,7 @@ export function Navbar() {
                 <div className="border-t border-hairline p-5 space-y-3 bg-surface-subtle">
                   <SheetClose asChild>
                     <Button asChild size="lg" className="w-full">
-                      <Link href="/contact">
+                      <Link href="/contact" prefetch={false}>
                         Let&apos;s Talk
                         <ArrowRight className="size-4" />
                       </Link>
@@ -365,5 +377,6 @@ export function Navbar() {
         </div>
       </Container>
     </header>
+    </>
   );
 }

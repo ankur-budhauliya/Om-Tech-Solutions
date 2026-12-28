@@ -14,7 +14,7 @@
   --color-surface: #ffffff;
   --color-surface-muted: #f3f5f8;
   --color-surface-subtle: #f8fafc;
-  --color-slate-ink: #64748b;
+  --color-slate-ink: #526074;
   --color-hairline: #e2e8f0;
   --color-hairline-strong: #cbd5e1;
 
@@ -85,7 +85,7 @@
   --secondary: #f3f5f8;
   --secondary-foreground: #101b2d;
   --muted: #f3f5f8;
-  --muted-foreground: #64748b;
+  --muted-foreground: #526074;
   --accent: #eff6ff;
   --accent-foreground: #101b2d;
   --destructive: #dc2626;
@@ -98,7 +98,6 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;

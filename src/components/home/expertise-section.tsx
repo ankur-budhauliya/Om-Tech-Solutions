@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { ArrowRight, Check } from "lucide-react";
 
 import { Container } from "@/components/layout/container";
@@ -68,19 +68,19 @@ export function ExpertiseSection() {
         {/* Active Spotlight Panel */}
         <div className="mt-10">
           <AnimatePresence mode="wait">
-            <motion.div
+            <m.div
               key={activeService.slug}
               id={`expertise-panel-${activeService.slug}`}
               role="tabpanel"
               aria-labelledby={`expertise-tab-${activeService.slug}`}
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
               className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12"
             >
               <div className="lg:col-span-5 space-y-6">
-                <div className="inline-flex items-center gap-2 rounded-md border border-royal/15 bg-royal/[0.06] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-royal">
+                <div className="inline-flex items-center gap-2 rounded-md border border-royal/20 bg-royal/[0.07] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-royal-dark">
                   {activeService.eyebrow}
                 </div>
 
@@ -116,7 +116,7 @@ export function ExpertiseSection() {
                     </Link>
                   </Button>
                   <Button asChild variant="ghost" size="default">
-                    <Link href={`/contact?service=${activeService.slug}`}>
+                    <Link href={`/contact?service=${activeService.slug}`} prefetch={false}>
                       Discuss a requirement
                     </Link>
                   </Button>
@@ -126,7 +126,7 @@ export function ExpertiseSection() {
               <div className="lg:col-span-7">
                 <ExpertiseVisual slug={activeService.slug} />
               </div>
-            </motion.div>
+            </m.div>
           </AnimatePresence>
         </div>
       </Container>

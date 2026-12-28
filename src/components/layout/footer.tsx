@@ -23,7 +23,7 @@ export function Footer() {
               {SITE.tagline} We partner with organizations to design, build, and modernize enterprise platforms, analytics foundations, and resilient software systems.
             </p>
             <div className="pt-2">
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45 mb-3">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-white/65 mb-3">
                 Social Channels (Placeholder Links)
               </p>
               <div className="flex flex-wrap gap-2">
@@ -58,7 +58,8 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-white/72 transition-colors hover:text-white"
+                    prefetch={link.href === "/contact" ? false : undefined}
+                    className="text-white/75 transition-colors hover:text-white"
                   >
                     {link.label}
                   </Link>
@@ -105,26 +106,26 @@ export function Footer() {
                 <span>{SITE.contact.location}</span>
               </li>
             </ul>
-            <p className="rounded-lg border border-white/10 bg-white/[0.03] p-3 text-[12px] leading-relaxed text-white/55">
+            <p className="rounded-lg border border-white/15 bg-white/[0.04] p-3 text-[12px] leading-relaxed text-white/70">
               Contact details above are editable placeholders pending verified company information.
             </p>
           </div>
         </div>
 
         <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[13px] text-white/55">
+          <p className="text-[13px] text-white/65">
             &copy; {year} {SITE.copyrightHolder}. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-6 text-[13px]">
             <Link
               href="/privacy"
-              className="text-white/60 transition-colors hover:text-white"
+              className="text-white/70 transition-colors hover:text-white"
             >
               Privacy Policy
             </Link>
             <Link
               href="/terms"
-              className="text-white/60 transition-colors hover:text-white"
+              className="text-white/70 transition-colors hover:text-white"
             >
               Terms &amp; Conditions
             </Link>

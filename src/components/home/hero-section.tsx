@@ -50,7 +50,7 @@ export function HeroSection() {
                   </Link>
                 </Button>
                 <Button asChild size="xl" variant="outline">
-                  <Link href="/contact">Let&apos;s Talk</Link>
+                  <Link href="/contact" prefetch={false}>Let&apos;s Talk</Link>
                 </Button>
               </div>
             </div>

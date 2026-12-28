@@ -57,7 +57,7 @@ export function CtaSection({
 
               <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3.5 shrink-0">
                 <Button asChild size="xl" variant="default">
-                  <Link href={ctaHref}>
+                  <Link href={ctaHref} prefetch={ctaHref.startsWith("/contact") ? false : undefined}>
                     {ctaLabel}
                     <ArrowRight className="size-4" />
                   </Link>
